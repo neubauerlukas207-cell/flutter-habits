@@ -74,6 +74,8 @@ class CalendarHeatmap extends StatelessWidget {
                     _cell(monday.addDays(row), size, scheme),
                 ],
               ),
+            // room for the month label of the newest week
+            const SizedBox(width: 16),
           ],
         );
         return Column(
