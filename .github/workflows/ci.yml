@@ -1,0 +1,94 @@
+name: CI a nasazení
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  format:
+    name: dart format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Kontrola formátování
+        run: |
+          if ! dart format --output=none --set-exit-if-changed lib test; then
+            dart format lib test > /dev/null
+            git diff > format.patch
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: format-patch
+          path: format.patch
+
+  build:
+    name: Analýza, testy a build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pubspec-lock
+          path: pubspec.lock
+      - name: Statická analýza
+        run: flutter analyze
+      - name: Testy (unit + widget)
+        if: success() || failure()
+        run: flutter test --reporter expanded
+      - name: Build pro GitHub Pages
+        run: flutter build web --release --base-href /flutter-habits/
+      - name: Smoke test buildu
+        run: |
+          set -e
+          grep -q '<base href="/flutter-habits/">' build/web/index.html
+          test -s build/web/main.dart.js
+          mkdir -p /tmp/site && cp -r build/web /tmp/site/flutter-habits
+          (cd /tmp/site && python3 -m http.server 8080 > /dev/null 2>&1 &)
+          sleep 2
+          curl -fsS http://localhost:8080/flutter-habits/ | grep -q "Návyky – sledování návyků"
+          curl -fsS -o /dev/null http://localhost:8080/flutter-habits/main.dart.js
+          curl -fsS -o /dev/null http://localhost:8080/flutter-habits/flutter_bootstrap.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    name: Nasazení na GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [format, build]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
