@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Content is limited to a comfortable reading width on large screens.
 const maxContentWidth = 760.0;

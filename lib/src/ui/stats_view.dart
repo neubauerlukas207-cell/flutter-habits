@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/czech.dart';
 import '../domain/stats.dart';
@@ -18,15 +18,22 @@ class StatsView extends ConsumerWidget {
     final theme = Theme.of(context);
 
     if (habits.isEmpty) {
-      return const Center(child: Text('Statistiky se ukážou po přidání návyku.'));
+      return const Center(
+        child: Text('Statistiky se ukážou po přidání návyku.'),
+      );
     }
 
     final stats = {for (final habit in habits) habit.id: statsOf(habit, today)};
     final total = stats.values.fold(0, (sum, s) => sum + s.totalCompletions);
     final best = habits.reduce(
-      (a, b) => _streakDays(stats[a.id]!.streak) >= _streakDays(stats[b.id]!.streak) ? a : b,
+      (a, b) =>
+          _streakDays(stats[a.id]!.streak) >= _streakDays(stats[b.id]!.streak)
+          ? a
+          : b,
     );
-    final last7 = [for (var i = 0; i < 7; i++) dayScore(habits, today.addDays(-i))];
+    final last7 = [
+      for (var i = 0; i < 7; i++) dayScore(habits, today.addDays(-i)),
+    ];
     final weekAverage = last7.reduce((a, b) => a + b) / last7.length;
 
     return ListView(

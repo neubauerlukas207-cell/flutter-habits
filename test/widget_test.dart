@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_habits/src/app.dart';
 import 'package:flutter_habits/src/data/habit_repository.dart';
 import 'package:flutter_habits/src/domain/day.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_habits/src/domain/habit.dart';
 import 'package:flutter_habits/src/state/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wednesday 6 March 2024, 10:00 local time.
 DateTime fixedNow() => DateTime(2024, 3, 6, 10);
@@ -43,7 +43,9 @@ void main() {
     expect(find.text('Nový návyk'), findsOneWidget);
   });
 
-  testWidgets('shows the date, today\'s progress and the streak', (tester) async {
+  testWidgets('shows the date, today\'s progress and the streak', (
+    tester,
+  ) async {
     await pumpApp(tester);
     expect(find.text('6. března 2024'), findsOneWidget);
     expect(find.text('Dnes splněno 0 z 1'), findsOneWidget);
@@ -66,7 +68,9 @@ void main() {
     expect(repository.habits!.single.isDoneOn(Day(2024, 3, 6)), isFalse);
   });
 
-  testWidgets('a forgotten day can be filled in from the last days row', (tester) async {
+  testWidgets('a forgotten day can be filled in from the last days row', (
+    tester,
+  ) async {
     final repository = await pumpApp(tester);
     // unchecking Tuesday breaks the streak
     await tester.tap(find.byKey(const ValueKey('day-walk-2024-03-05')));
@@ -85,7 +89,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Zadejte název návyku'), findsOneWidget);
 
-    await tester.enterText(find.byKey(const ValueKey('habit-name')), 'Posilovna');
+    await tester.enterText(
+      find.byKey(const ValueKey('habit-name')),
+      'Posilovna',
+    );
     await tester.tap(find.text('Několikrát týdně'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('4×'));
@@ -112,7 +119,9 @@ void main() {
     expect(repository.habits, hasLength(1));
   });
 
-  testWidgets('detail shows stats and the heatmap toggles days', (tester) async {
+  testWidgets('detail shows stats and the heatmap toggles days', (
+    tester,
+  ) async {
     final repository = await pumpApp(tester);
     await tester.tap(find.text('Procházka'));
     await tester.pumpAndSettle();
@@ -141,7 +150,10 @@ void main() {
     await tester.tap(find.byTooltip('Upravit'));
     await tester.pumpAndSettle();
     expect(find.text('Upravit návyk'), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('habit-name')), 'Večerní procházka');
+    await tester.enterText(
+      find.byKey(const ValueKey('habit-name')),
+      'Večerní procházka',
+    );
     await tester.tap(find.text('Uložit'));
     await tester.pumpAndSettle();
 
@@ -183,7 +195,13 @@ void main() {
     expect(repository.themeMode, ThemeMode.dark);
   });
 
-  testWidgets('statistics tab shows overview and success rates', (tester) async {
+  testWidgets('statistics tab shows overview and success rates', (
+    tester,
+  ) async {
+    // tall window so the whole statistics list is built
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await pumpApp(
       tester,
       habits: [

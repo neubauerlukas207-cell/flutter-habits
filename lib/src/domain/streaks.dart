@@ -7,7 +7,11 @@ enum StreakUnit { days, weeks }
 
 @immutable
 class Streak {
-  const Streak({required this.current, required this.longest, required this.unit});
+  const Streak({
+    required this.current,
+    required this.longest,
+    required this.unit,
+  });
 
   /// Length of the running streak. It is not broken yet while today (or the current week)
   /// is still in progress.
@@ -96,7 +100,9 @@ int _longestWeeklyStreak(Iterable<Day> weeks, bool Function(Day) fulfilled) {
   var run = 0;
   Day? previous;
   for (final week in sorted) {
-    run = previous != null && week.differenceInDays(previous) == 7 ? run + 1 : 1;
+    run = previous != null && week.differenceInDays(previous) == 7
+        ? run + 1
+        : 1;
     if (run > longest) longest = run;
     previous = week;
   }

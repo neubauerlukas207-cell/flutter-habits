@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../data/demo_data.dart';
 import '../data/habit_repository.dart';
@@ -10,16 +10,21 @@ import '../domain/habit.dart';
 
 /// Overridden in `main()` (shared_preferences) and in tests (in memory).
 final habitRepositoryProvider = Provider<HabitRepository>(
-  (ref) => throw UnimplementedError('habitRepositoryProvider must be overridden'),
+  (ref) =>
+      throw UnimplementedError('habitRepositoryProvider must be overridden'),
 );
 
 /// Source of the current time; tests replace it with a fixed date.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 /// Today's calendar day in the device's time zone.
-final todayProvider = Provider<Day>((ref) => Day.fromDateTime(ref.watch(clockProvider)()));
+final todayProvider = Provider<Day>(
+  (ref) => Day.fromDateTime(ref.watch(clockProvider)()),
+);
 
-final habitsProvider = NotifierProvider<HabitsController, List<Habit>>(HabitsController.new);
+final habitsProvider = NotifierProvider<HabitsController, List<Habit>>(
+  HabitsController.new,
+);
 
 class HabitsController extends Notifier<List<Habit>> {
   HabitRepository get _repository => ref.read(habitRepositoryProvider);
@@ -57,7 +62,11 @@ class HabitsController extends Notifier<List<Habit>> {
   }) => _update([
     for (final habit in state)
       if (habit.id == id)
-        habit.copyWith(name: name.trim(), frequency: frequency, colorValue: colorValue)
+        habit.copyWith(
+          name: name.trim(),
+          frequency: frequency,
+          colorValue: colorValue,
+        )
       else
         habit,
   ]);
@@ -72,8 +81,10 @@ class HabitsController extends Notifier<List<Habit>> {
     ]);
   }
 
-  Future<void> remove(String id) =>
-      _update([for (final habit in state) if (habit.id != id) habit]);
+  Future<void> remove(String id) => _update([
+    for (final habit in state)
+      if (habit.id != id) habit,
+  ]);
 
   /// Puts a removed habit back (undo).
   Future<void> restore(Habit habit, int index) {

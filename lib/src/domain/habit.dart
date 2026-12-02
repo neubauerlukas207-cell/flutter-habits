@@ -108,6 +108,8 @@ class Habit {
     'frequency': frequency.toJson(),
     'createdOn': createdOn.toString(),
     'color': colorValue,
-    'completions': (completions.toList()..sort()).map((d) => d.toString()).toList(),
+    'completions': (completions.toList()..sort())
+        .map((d) => d.toString())
+        .toList(),
   };
 }

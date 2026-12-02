@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/czech.dart';
 import '../domain/habit.dart';
@@ -152,7 +152,8 @@ class HabitDetailPage extends ConsumerWidget {
                 weeks: 26,
                 color: color,
                 valueOf: (day) => habit.isDoneOn(day) ? 1 : 0,
-                onTap: (day) => ref.read(habitsProvider.notifier).toggle(habit.id, day),
+                onTap: (day) =>
+                    ref.read(habitsProvider.notifier).toggle(habit.id, day),
               ),
               const SizedBox(height: 24),
               Text('Podle dnů v týdnu', style: theme.textTheme.titleMedium),
@@ -165,7 +166,9 @@ class HabitDetailPage extends ConsumerWidget {
                       SizedBox(width: 32, child: Text(weekdaysShort[i])),
                       Expanded(
                         child: LinearProgressIndicator(
-                          value: maxWeekday == 0 ? 0 : stats.byWeekday[i] / maxWeekday,
+                          value: maxWeekday == 0
+                              ? 0
+                              : stats.byWeekday[i] / maxWeekday,
                           minHeight: 10,
                           color: color,
                           borderRadius: BorderRadius.circular(5),
@@ -173,7 +176,10 @@ class HabitDetailPage extends ConsumerWidget {
                       ),
                       SizedBox(
                         width: 40,
-                        child: Text('${stats.byWeekday[i]}', textAlign: TextAlign.end),
+                        child: Text(
+                          '${stats.byWeekday[i]}',
+                          textAlign: TextAlign.end,
+                        ),
                       ),
                     ],
                   ),

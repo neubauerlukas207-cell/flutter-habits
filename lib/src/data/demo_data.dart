@@ -16,11 +16,20 @@ List<Habit> demoHabits(Day today) {
 
   List<Day> weekly(int times) {
     final days = <Day>[];
-    for (var monday = start.startOfWeek; !monday.isAfter(today); monday = monday.addDays(7)) {
-      final week = [for (var i = 0; i < 7; i++) monday.addDays(i)]..shuffle(random);
+    for (
+      var monday = start.startOfWeek;
+      !monday.isAfter(today);
+      monday = monday.addDays(7)
+    ) {
+      final week = [for (var i = 0; i < 7; i++) monday.addDays(i)]
+        ..shuffle(random);
       // most weeks are fulfilled, some fall one short
       final count = random.nextDouble() < 0.8 ? times : times - 1;
-      days.addAll(week.take(count).where((day) => !day.isBefore(start) && day.isBefore(today)));
+      days.addAll(
+        week
+            .take(count)
+            .where((day) => !day.isBefore(start) && day.isBefore(today)),
+      );
     }
     return days;
   }
@@ -32,7 +41,12 @@ List<Habit> demoHabits(Day today) {
       frequency: const Frequency.daily(),
       createdOn: start,
       colorValue: 0xFF00897B,
-      completions: [...daily(0.85), today.addDays(-1), today.addDays(-2), today.addDays(-3)],
+      completions: [
+        ...daily(0.85),
+        today.addDays(-1),
+        today.addDays(-2),
+        today.addDays(-3),
+      ],
     ),
     Habit(
       id: 'demo-read',

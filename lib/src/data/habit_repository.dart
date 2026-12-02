@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/habit.dart';
@@ -59,8 +59,10 @@ class SharedPreferencesHabitRepository implements HabitRepository {
 
 /// Repository kept in memory, used by tests.
 class InMemoryHabitRepository implements HabitRepository {
-  InMemoryHabitRepository({List<Habit>? habits, this.themeMode = ThemeMode.light})
-    : habits = habits == null ? null : List.of(habits);
+  InMemoryHabitRepository({
+    List<Habit>? habits,
+    this.themeMode = ThemeMode.light,
+  }) : habits = habits == null ? null : List.of(habits);
 
   List<Habit>? habits;
   ThemeMode themeMode;

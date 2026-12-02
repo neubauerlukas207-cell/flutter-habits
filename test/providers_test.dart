@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_habits/src/data/habit_repository.dart';
 import 'package:flutter_habits/src/domain/day.dart';
 import 'package:flutter_habits/src/domain/habit.dart';
 import 'package:flutter_habits/src/state/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   ProviderContainer container(InMemoryHabitRepository repository) {
@@ -25,7 +25,10 @@ void main() {
     expect(repository.habits, hasLength(habits.length));
     // demo history never reaches into the future
     for (final habit in habits) {
-      expect(habit.completions.every((day) => !day.isAfter(Day(2024, 3, 6))), isTrue);
+      expect(
+        habit.completions.every((day) => !day.isAfter(Day(2024, 3, 6))),
+        isTrue,
+      );
     }
   });
 
@@ -39,7 +42,11 @@ void main() {
     final c = container(repository);
     final controller = c.read(habitsProvider.notifier);
 
-    await controller.add(name: '  Jóga ', frequency: const Frequency.weekly(2), colorValue: 1);
+    await controller.add(
+      name: '  Jóga ',
+      frequency: const Frequency.weekly(2),
+      colorValue: 1,
+    );
     final habit = c.read(habitsProvider).single;
     expect(habit.name, 'Jóga');
     expect(habit.createdOn, Day(2024, 3, 6));

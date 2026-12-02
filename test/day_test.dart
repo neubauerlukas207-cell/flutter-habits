@@ -40,21 +40,39 @@ void main() {
     test('takes the calendar fields of a DateTime, not its UTC instant', () {
       expect(Day.fromDateTime(DateTime(2024, 3, 31, 23, 59)), Day(2024, 3, 31));
       expect(Day.fromDateTime(DateTime(2024, 4, 1, 0, 1)), Day(2024, 4, 1));
-      expect(Day.fromDateTime(DateTime.utc(2024, 12, 31, 23, 30)), Day(2024, 12, 31));
+      expect(
+        Day.fromDateTime(DateTime.utc(2024, 12, 31, 23, 30)),
+        Day(2024, 12, 31),
+      );
     });
 
     test('one instant is a different day in different time zones', () {
       final instant = DateTime.utc(2024, 3, 31, 23, 30);
-      expect(Day.fromInstant(instant, const Duration(hours: 2)), Day(2024, 4, 1)); // Praha (letní čas)
-      expect(Day.fromInstant(instant, Duration.zero), Day(2024, 3, 31)); // Londýn (UTC)
-      expect(Day.fromInstant(instant, const Duration(hours: -5)), Day(2024, 3, 31)); // New York
-      expect(Day.fromInstant(instant, const Duration(hours: 14)), Day(2024, 4, 1)); // Kiritimati
+      expect(
+        Day.fromInstant(instant, const Duration(hours: 2)),
+        Day(2024, 4, 1),
+      ); // Praha (letní čas)
+      expect(
+        Day.fromInstant(instant, Duration.zero),
+        Day(2024, 3, 31),
+      ); // Londýn (UTC)
+      expect(
+        Day.fromInstant(instant, const Duration(hours: -5)),
+        Day(2024, 3, 31),
+      ); // New York
+      expect(
+        Day.fromInstant(instant, const Duration(hours: 14)),
+        Day(2024, 4, 1),
+      ); // Kiritimati
       // a local DateTime gives the same day regardless of how it is expressed
       final local = DateTime(2024, 10, 27, 1, 30);
       expect(Day.fromInstant(local, local.timeZoneOffset), Day(2024, 10, 27));
       // the year boundary in Auckland happens while it is still 31 December in UTC
       expect(
-        Day.fromInstant(DateTime.utc(2024, 12, 31, 11), const Duration(hours: 13)),
+        Day.fromInstant(
+          DateTime.utc(2024, 12, 31, 11),
+          const Duration(hours: 13),
+        ),
         Day(2025, 1, 1),
       );
     });
@@ -80,7 +98,8 @@ void main() {
     });
 
     test('compares chronologically', () {
-      final days = [Day(2024, 3, 1), Day(2023, 12, 31), Day(2024, 2, 29)]..sort();
+      final days = [Day(2024, 3, 1), Day(2023, 12, 31), Day(2024, 2, 29)]
+        ..sort();
       expect(days, [Day(2023, 12, 31), Day(2024, 2, 29), Day(2024, 3, 1)]);
       expect(Day(2024, 1, 1).isBefore(Day(2024, 1, 2)), isTrue);
       expect(Day(2024, 1, 2).isAfter(Day(2024, 1, 1)), isTrue);

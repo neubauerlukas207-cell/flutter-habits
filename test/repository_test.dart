@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_habits/src/data/habit_repository.dart';
 import 'package:flutter_habits/src/domain/day.dart';
 import 'package:flutter_habits/src/domain/habit.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -10,7 +10,9 @@ void main() {
     Map<String, Object> values = const {},
   ]) async {
     SharedPreferences.setMockInitialValues(values);
-    return SharedPreferencesHabitRepository(await SharedPreferences.getInstance());
+    return SharedPreferencesHabitRepository(
+      await SharedPreferences.getInstance(),
+    );
   }
 
   test('first start has no saved habits', () async {
@@ -38,7 +40,9 @@ void main() {
   });
 
   test('corrupted data does not crash the app', () async {
-    final repo = await repository({SharedPreferencesHabitRepository.habitsKey: '{nope'});
+    final repo = await repository({
+      SharedPreferencesHabitRepository.habitsKey: '{nope',
+    });
     expect(repo.loadHabits(), isEmpty);
   });
 

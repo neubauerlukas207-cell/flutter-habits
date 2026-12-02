@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/habit.dart';
 
@@ -115,7 +115,10 @@ class _HabitEditorDialogState extends State<HabitEditorDialog> {
                 SegmentedButton<bool>(
                   segments: const [
                     ButtonSegment(value: true, label: Text('Denně')),
-                    ButtonSegment(value: false, label: Text('Několikrát týdně')),
+                    ButtonSegment(
+                      value: false,
+                      label: Text('Několikrát týdně'),
+                    ),
                   ],
                   selected: {_daily},
                   onSelectionChanged: (selection) =>

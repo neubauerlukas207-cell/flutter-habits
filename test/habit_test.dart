@@ -29,10 +29,9 @@ void main() {
       expect(habit.toJson()['completions'], ['2024-02-03', '2024-02-29']);
       expect(habit.toJson()['frequency'], 4);
       expect(
-        Habit.fromJson({
-          ...habit.toJson(),
-          'frequency': 'daily',
-        }).frequency.isDaily,
+        Habit.fromJson({...habit.toJson(), 'frequency': 'daily'})
+            .frequency
+            .isDaily,
         isTrue,
       );
     });
@@ -43,7 +42,10 @@ void main() {
         throwsFormatException,
       );
       expect(
-        () => Habit.fromJson({...habit.toJson(), 'completions': ['2023-02-29']}),
+        () => Habit.fromJson({
+          ...habit.toJson(),
+          'completions': ['2023-02-29'],
+        }),
         throwsFormatException,
       );
     });
@@ -53,7 +55,10 @@ void main() {
       expect(marked.isDoneOn(Day(2024, 3, 1)), isTrue);
       expect(habit.isDoneOn(Day(2024, 3, 1)), isFalse);
       expect(marked.toggle(Day(2024, 3, 1)).isDoneOn(Day(2024, 3, 1)), isFalse);
-      expect(() => habit.completions.add(Day(2024, 1, 1)), throwsUnsupportedError);
+      expect(
+        () => habit.completions.add(Day(2024, 1, 1)),
+        throwsUnsupportedError,
+      );
     });
 
     test('a completion before the start moves the start back', () {
@@ -82,13 +87,31 @@ void main() {
     });
 
     test('streak labels', () {
-      expect(streakLabel(const Streak(current: 1, longest: 9, unit: StreakUnit.days)), '1 den');
       expect(
-        streakLabel(const Streak(current: 1, longest: 9, unit: StreakUnit.days), longest: true),
+        streakLabel(
+          const Streak(current: 1, longest: 9, unit: StreakUnit.days),
+        ),
+        '1 den',
+      );
+      expect(
+        streakLabel(
+          const Streak(current: 1, longest: 9, unit: StreakUnit.days),
+          longest: true,
+        ),
         '9 dní',
       );
-      expect(streakLabel(const Streak(current: 3, longest: 3, unit: StreakUnit.weeks)), '3 týdny');
-      expect(streakLabel(const Streak(current: 5, longest: 5, unit: StreakUnit.weeks)), '5 týdnů');
+      expect(
+        streakLabel(
+          const Streak(current: 3, longest: 3, unit: StreakUnit.weeks),
+        ),
+        '3 týdny',
+      );
+      expect(
+        streakLabel(
+          const Streak(current: 5, longest: 5, unit: StreakUnit.weeks),
+        ),
+        '5 týdnů',
+      );
     });
 
     test('dates and percentages', () {

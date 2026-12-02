@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../domain/czech.dart';
 import '../domain/day.dart';
@@ -25,7 +25,11 @@ class TodayView extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.eco_outlined, size: 64, color: theme.colorScheme.primary),
+              Icon(
+                Icons.eco_outlined,
+                size: 64,
+                color: theme.colorScheme.primary,
+              ),
               const SizedBox(height: 16),
               Text('Zatím žádné návyky', style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
@@ -103,7 +107,9 @@ class HabitCard extends ConsumerWidget {
                     backgroundColor: color,
                     foregroundColor: Colors.white,
                     child: Text(
-                      habit.name.isEmpty ? '?' : habit.name.characters.first.toUpperCase(),
+                      habit.name.isEmpty
+                          ? '?'
+                          : habit.name.characters.first.toUpperCase(),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -146,7 +152,11 @@ class HabitCard extends ConsumerWidget {
 
 /// The last seven days as small toggles, so a forgotten day can be filled in.
 class _LastDays extends ConsumerWidget {
-  const _LastDays({required this.habit, required this.today, required this.color});
+  const _LastDays({
+    required this.habit,
+    required this.today,
+    required this.color,
+  });
 
   final Habit habit;
   final Day today;
@@ -158,13 +168,20 @@ class _LastDays extends ConsumerWidget {
     return Row(
       children: [
         for (var offset = 6; offset >= 0; offset--)
-          Expanded(child: _dayToggle(context, ref, today.addDays(-offset), theme)),
+          Expanded(
+            child: _dayToggle(context, ref, today.addDays(-offset), theme),
+          ),
         const SizedBox(width: 8),
       ],
     );
   }
 
-  Widget _dayToggle(BuildContext context, WidgetRef ref, Day day, ThemeData theme) {
+  Widget _dayToggle(
+    BuildContext context,
+    WidgetRef ref,
+    Day day,
+    ThemeData theme,
+  ) {
     final done = habit.isDoneOn(day);
     return InkWell(
       key: ValueKey('day-${habit.id}-$day'),

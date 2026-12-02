@@ -32,26 +32,37 @@ void main() {
     test('the window starts when the habit was created', () {
       final created = today.addDays(-9); // 10 days including today
       final done = [for (var i = 0; i < 5; i++) today.addDays(-i)];
-      expect(successRate(habit(createdOn: created, done: done), today), closeTo(0.5, 1e-9));
+      expect(
+        successRate(habit(createdOn: created, done: done), today),
+        closeTo(0.5, 1e-9),
+      );
       expect(successRate(habit(createdOn: today), today), 0);
     });
 
     test('window crossing the leap day has the right length', () {
       // 1. 2. – 1. 3. 2024 is 30 days because of 29 February
       final day = Day(2024, 3, 1);
-      final done = [for (var d = Day(2024, 2, 1); !d.isAfter(day); d = d.addDays(1)) d];
+      final done = [
+        for (var d = Day(2024, 2, 1); !d.isAfter(day); d = d.addDays(1)) d,
+      ];
       expect(done.length, 30);
       expect(successRate(habit(done: done), day), 1.0);
-      expect(successRate(habit(done: done.sublist(1)), day), closeTo(29 / 30, 1e-9));
+      expect(
+        successRate(habit(done: done.sublist(1)), day),
+        closeTo(29 / 30, 1e-9),
+      );
     });
 
     test('weekly habit is measured against times per week', () {
-      final threeTimes = habit(frequency: const Frequency.weekly(3), done: [
-        for (var week = 0; week < 4; week++) ...[
-          today.addDays(-7 * week),
-          today.addDays(-7 * week - 2),
+      final threeTimes = habit(
+        frequency: const Frequency.weekly(3),
+        done: [
+          for (var week = 0; week < 4; week++) ...[
+            today.addDays(-7 * week),
+            today.addDays(-7 * week - 2),
+          ],
         ],
-      ]);
+      );
       // 8 completions in 28 days, 12 expected
       expect(successRate(threeTimes, today, window: 28), closeTo(8 / 12, 1e-9));
     });
@@ -74,7 +85,12 @@ void main() {
   });
 
   test('stats summary', () {
-    final done = [Day(2024, 3, 4), Day(2024, 3, 5), Day(2024, 3, 6), Day(2024, 2, 26)];
+    final done = [
+      Day(2024, 3, 4),
+      Day(2024, 3, 5),
+      Day(2024, 3, 6),
+      Day(2024, 2, 26),
+    ];
     final stats = statsOf(habit(done: done), today);
     expect(stats.totalCompletions, 4);
     expect(stats.streak.current, 3);

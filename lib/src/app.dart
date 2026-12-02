@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'state/providers.dart';
 import 'ui/home_page.dart';
@@ -8,7 +7,10 @@ import 'ui/home_page.dart';
 const seedColor = Color(0xFF00897B);
 
 ThemeData buildTheme(Brightness brightness) => ThemeData(
-  colorScheme: ColorScheme.fromSeed(seedColor: seedColor, brightness: brightness),
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: seedColor,
+    brightness: brightness,
+  ),
   cardTheme: const CardThemeData(
     elevation: 0,
     margin: EdgeInsets.symmetric(vertical: 6),

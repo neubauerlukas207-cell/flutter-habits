@@ -20,7 +20,9 @@ Habit weekly(int times, List<Day> done) => Habit(
 );
 
 /// [count] consecutive days ending with [last].
-List<Day> run(Day last, int count) => [for (var i = 0; i < count; i++) last.addDays(-i)];
+List<Day> run(Day last, int count) => [
+  for (var i = 0; i < count; i++) last.addDays(-i),
+];
 
 void main() {
   group('daily streak', () {
@@ -70,7 +72,10 @@ void main() {
     });
 
     test('runs over a month end and a year end', () {
-      expect(streakOf(daily(run(Day(2024, 5, 2), 4)), Day(2024, 5, 2)).current, 4);
+      expect(
+        streakOf(daily(run(Day(2024, 5, 2), 4)), Day(2024, 5, 2)).current,
+        4,
+      );
       final newYear = [Day(2024, 12, 30), Day(2024, 12, 31), Day(2025, 1, 1)];
       expect(streakOf(daily(newYear), Day(2025, 1, 1)).current, 3);
     });
@@ -112,21 +117,31 @@ void main() {
 
     test('a fulfilled previous week counts while this week is in progress', () {
       // week 26. 2. – 3. 3. 2024 includes the leap day
-      final done = [Day(2024, 2, 26), Day(2024, 2, 29), Day(2024, 3, 3), Day(2024, 3, 4)];
+      final done = [
+        Day(2024, 2, 26),
+        Day(2024, 2, 29),
+        Day(2024, 3, 3),
+        Day(2024, 3, 4),
+      ];
       final streak = streakOf(weekly(3, done), today);
       expect(streak.unit, StreakUnit.weeks);
       expect(streak.current, 1);
     });
 
-    test('consecutive fulfilled weeks add up and this week joins once fulfilled', () {
-      final done = [
-        Day(2024, 2, 19), Day(2024, 2, 21), Day(2024, 2, 25), // week of 19. 2.
-        Day(2024, 2, 26), Day(2024, 2, 27), Day(2024, 3, 1), // week of 26. 2.
-        Day(2024, 3, 4), Day(2024, 3, 5), // this week: 2 of 3
-      ];
-      expect(streakOf(weekly(3, done), today).current, 2);
-      expect(streakOf(weekly(3, [...done, today]), today).current, 3);
-    });
+    test(
+      'consecutive fulfilled weeks add up and this week joins once fulfilled',
+      () {
+        final done = [
+          Day(2024, 2, 19),
+          Day(2024, 2, 21),
+          Day(2024, 2, 25), // week of 19. 2.
+          Day(2024, 2, 26), Day(2024, 2, 27), Day(2024, 3, 1), // week of 26. 2.
+          Day(2024, 3, 4), Day(2024, 3, 5), // this week: 2 of 3
+        ];
+        expect(streakOf(weekly(3, done), today).current, 2);
+        expect(streakOf(weekly(3, [...done, today]), today).current, 3);
+      },
+    );
 
     test('a week below the target breaks the streak', () {
       final done = [
@@ -153,7 +168,11 @@ void main() {
     });
 
     test('longest run of weeks', () {
-      List<Day> week(Day monday) => [monday, monday.addDays(2), monday.addDays(4)];
+      List<Day> week(Day monday) => [
+        monday,
+        monday.addDays(2),
+        monday.addDays(4),
+      ];
       final done = [
         ...week(Day(2024, 1, 1)),
         ...week(Day(2024, 1, 8)),

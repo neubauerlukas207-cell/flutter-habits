@@ -73,7 +73,9 @@ double successRate(Habit habit, Day today, {int window = 30}) {
 
 /// Share of habits done on [day] among the habits that already existed then (0–1).
 double dayScore(List<Habit> habits, Day day) {
-  final active = habits.where((habit) => !habit.createdOn.isAfter(day)).toList();
+  final active = habits
+      .where((habit) => !habit.createdOn.isAfter(day))
+      .toList();
   if (active.isEmpty) return 0;
   return active.where((habit) => habit.isDoneOn(day)).length / active.length;
 }

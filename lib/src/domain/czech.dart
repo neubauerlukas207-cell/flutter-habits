@@ -52,6 +52,7 @@ const monthsShort = [
 const weekdaysShort = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
 
 /// `2. prosince 2026`
-String formatDay(Day day) => '${day.day}. ${monthsGenitive[day.month - 1]} ${day.year}';
+String formatDay(Day day) =>
+    '${day.day}. ${monthsGenitive[day.month - 1]} ${day.year}';
 
 String formatPercent(double share) => '${(share * 100).round()} %';
