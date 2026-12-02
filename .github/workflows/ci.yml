@@ -52,10 +52,6 @@ jobs:
           cache: true
       - run: flutter --version
       - run: flutter pub get
-      - uses: actions/upload-artifact@v7
-        with:
-          name: pubspec-lock
-          path: pubspec.lock
       - name: Statická analýza
         run: flutter analyze
       - name: Testy (unit + widget)
