@@ -60,6 +60,9 @@ jobs:
         run: flutter analyze
       - name: Testy (unit + widget)
         if: success() || failure()
+        # Časové pásmo se změnami letního času, aby testy kolem DST měly smysl.
+        env:
+          TZ: Europe/Prague
         run: flutter test --reporter expanded
       - name: Build pro GitHub Pages
         run: flutter build web --release --base-href /flutter-habits/

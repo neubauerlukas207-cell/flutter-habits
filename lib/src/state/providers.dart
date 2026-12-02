@@ -34,13 +34,6 @@ class HabitsController extends Notifier<List<Habit>> {
     return demo;
   }
 
-  Habit? byId(String id) {
-    for (final habit in state) {
-      if (habit.id == id) return habit;
-    }
-    return null;
-  }
-
   Future<void> add({
     required String name,
     required Frequency frequency,
